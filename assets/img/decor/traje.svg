@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 320" width="220" height="320">
+  <defs>
+    <linearGradient id="tj" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b4270"/><stop offset=".55" stop-color="#262b4f"/><stop offset="1" stop-color="#171a33"/>
+    </linearGradient>
+    <linearGradient id="tl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4c5488"/><stop offset="1" stop-color="#232849"/>
+    </linearGradient>
+    <linearGradient id="to" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a97c2f"/><stop offset=".5" stop-color="#f3d892"/><stop offset="1" stop-color="#b8893a"/>
+    </linearGradient>
+    <linearGradient id="tc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9c27a"/><stop offset="1" stop-color="#b8893a"/>
+    </linearGradient>
+    <radialGradient id="ts" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3b1d63" stop-opacity=".25"/><stop offset="1" stop-color="#3b1d63" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="110" cy="300" rx="70" ry="8" fill="url(#ts)"/>
+  <!-- gancho -->
+  <path d="M110 46 C110 36 121 32 121 22 C121 13 110 10 104 16" fill="none" stroke="url(#to)" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- mangas -->
+  <path d="M58 74 C44 92 38 170 40 250 L56 252 C56 180 58 124 66 96 Z" fill="#1d2140" stroke="url(#to)" stroke-width="1"/>
+  <path d="M162 74 C176 92 182 170 180 250 L164 252 C164 180 162 124 154 96 Z" fill="#1d2140" stroke="url(#to)" stroke-width="1"/>
+  <!-- camisa -->
+  <path d="M94 70 L110 150 L126 70 Z" fill="#fbf8f3"/>
+  <!-- corbata -->
+  <path d="M105.5 78 h9 l1.8 9 -3.2 46 -3.1 6 -3.1 -6 -3.2 -46 z" fill="url(#tc)" stroke="#8d6526" stroke-width=".7"/>
+  <path d="M105.5 78 h9 l-1 6 h-7 z" fill="#d9ad5c"/>
+  <!-- saco: panel izquierdo y derecho -->
+  <path d="M94 70 L60 74 C52 98 50 170 54 262 Q82 270 110 264 L110 150 Z" fill="url(#tj)" stroke="url(#to)" stroke-width="1.2"/>
+  <path d="M126 70 L160 74 C168 98 170 170 166 262 Q138 270 112 264 L112 150 Z" fill="url(#tj)" stroke="url(#to)" stroke-width="1.2"/>
+  <!-- solapas -->
+  <path d="M94 70 L84 98 L92 102 L86 108 L110 152 Z" fill="url(#tl)" stroke="url(#to)" stroke-width=".9"/>
+  <path d="M126 70 L136 98 L128 102 L134 108 L110 152 Z" fill="url(#tl)" stroke="url(#to)" stroke-width=".9"/>
+  <!-- gancho (barra encima de los hombros) -->
+  <path d="M110 46 L56 74 L164 74 Z" fill="none" stroke="url(#to)" stroke-width="2" stroke-linejoin="round"/>
+  <!-- pañuelo y bolsillos -->
+  <path d="M68 118 h20" stroke="#d2a24c" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M71 118 l4 -8 l4 6 l4 -7 l3 9 z" fill="#f3d892"/>
+  <path d="M64 212 h28 M130 212 h28" stroke="#d2a24c" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- botones -->
+  <circle cx="111" cy="174" r="3" fill="url(#to)"/>
+  <circle cx="111" cy="196" r="3" fill="url(#to)"/>
+  <!-- brillo -->
+  <path d="M66 100 C62 150 62 200 64 250" stroke="#8a93c9" stroke-opacity=".35" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>

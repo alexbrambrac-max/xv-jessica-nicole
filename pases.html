@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Página de uso interno: no se muestra en buscadores ni está enlazada desde la invitación -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Generador de pases · XV Jessica Nicole</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Jost:wght@400;500&display=swap">
+  <style>
+    :root {
+      --night: #2a1547; --violet: #43246e; --violet-2: #5b3591; --lilac: #f2eafb; --lilac-2: #e5d7f6;
+      --gold: #d2a24c; --gold-dark: #a97c2f; --gold-light: #f6e1a6; --ink: #2b1745; --ink-soft: #57446f;
+      --gold-grad: linear-gradient(135deg, #a97c2f 0%, #e6c27a 22%, #fff1c7 42%, #d2a24c 62%, #f6e1a6 80%, #b8893a 100%);
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html {
+      min-height: 100%;
+      background: radial-gradient(ellipse 60% 40% at 85% 10%, rgba(241, 185, 211, .35), transparent 70%),
+                  linear-gradient(180deg, var(--lilac) 0%, var(--lilac-2) 100%);
+    }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Jost", system-ui, sans-serif; font-size: 1rem; line-height: 1.5; color: var(--ink);
+    }
+    main { width: min(100% - 2rem, 760px); margin: 0 auto; padding: 2.5rem 0 4rem; }
+    h1 {
+      margin: 0; text-align: center; font-family: "Great Vibes", cursive; font-weight: 400;
+      font-size: clamp(2.6rem, 8vw, 3.6rem); line-height: 1.2; color: var(--violet);
+    }
+    .eyebrow {
+      margin: 0; text-align: center; font-family: "Cinzel", serif; font-size: .78rem;
+      letter-spacing: .3em; text-transform: uppercase; color: var(--gold-dark);
+    }
+    .lead { max-width: 52ch; margin: .6rem auto 2rem; text-align: center; font-family: "Cormorant Garamond", serif; font-size: 1.2rem; color: var(--ink-soft); }
+    .card {
+      background: rgba(255, 255, 255, .9); border: 1px solid rgba(210, 162, 76, .5); border-radius: 20px;
+      padding: 1.6rem clamp(1.1rem, 4vw, 2rem); box-shadow: 0 24px 60px -28px rgba(59, 29, 99, .45);
+    }
+    .card + .card { margin-top: 1.6rem; }
+    h2 { margin: 0 0 1rem; font-family: "Cinzel", serif; font-size: .95rem; letter-spacing: .2em; text-transform: uppercase; color: var(--violet-2); }
+    form { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 1rem; align-items: end; }
+    label { display: block; margin-bottom: .35rem; font-family: "Cinzel", serif; font-size: .74rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--violet); }
+    input {
+      width: 100%; min-height: 50px; padding: .7rem .95rem; font: inherit; font-size: 1.05rem; color: var(--ink);
+      background: #fff; border: 1px solid rgba(123, 82, 180, .35); border-radius: 12px;
+    }
+    input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(210, 162, 76, .25); }
+    .hint { grid-column: 1 / -1; margin: -.3rem 0 0; font-size: .88rem; color: var(--ink-soft); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 46px;
+      padding: .7rem 1.3rem; border-radius: 999px; border: 1px solid var(--gold); cursor: pointer;
+      font-family: "Cinzel", serif; font-weight: 600; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+      text-decoration: none; color: var(--violet); background: #fff;
+    }
+    .btn:not(.btn--gold):not(.btn--wa):hover { background: #fff8e8; }
+    .btn--gold:hover { filter: brightness(1.05); }
+    .btn:focus-visible { outline: 2px solid var(--violet-2); outline-offset: 3px; }
+    .btn--gold { background: var(--gold-grad); color: #2b1745; border-color: #b8893a; }
+    .btn--wa { background: #1f7a4d; border-color: #1f7a4d; color: #fff; }
+    .btn--wa:hover { background: #196640; }
+    .btn--sm { min-height: 38px; padding: .45rem .85rem; font-size: .64rem; }
+    .btn--full { grid-column: 1 / -1; }
+    .result { margin-top: 1.4rem; padding-top: 1.4rem; border-top: 1px dashed rgba(210, 162, 76, .6); }
+    .link-box {
+      display: block; width: 100%; padding: .8rem 1rem; margin-bottom: .9rem; border-radius: 12px;
+      background: var(--lilac); border: 1px solid rgba(123, 82, 180, .25);
+      font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .88rem; word-break: break-all; color: var(--violet);
+    }
+    .message { margin: 0 0 1rem; padding: .9rem 1rem; border-left: 3px solid var(--gold); background: #fffaf0; border-radius: 0 12px 12px 0; white-space: pre-line; font-size: .95rem; color: var(--ink-soft); }
+    .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .status { min-height: 1.4em; margin: .7rem 0 0; font-family: "Cormorant Garamond", serif; font-size: 1.1rem; color: var(--violet-2); }
+    .summary { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; margin: 0 0 1rem; font-family: "Cormorant Garamond", serif; font-size: 1.15rem; color: var(--ink-soft); }
+    .summary strong { font-family: "Cinzel", serif; font-size: 1.3rem; color: var(--violet); }
+    ul.list { list-style: none; margin: 0; padding: 0; }
+    .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem 1rem; align-items: center; padding: .8rem 0; border-top: 1px solid rgba(123, 82, 180, .15); }
+    .row__name { font-weight: 500; }
+    .row__seats { display: block; font-size: .88rem; color: var(--ink-soft); }
+    .row__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .4rem; }
+    .empty { margin: 0; color: var(--ink-soft); font-style: italic; }
+    .back { display: block; margin: 2rem auto 0; width: fit-content; color: var(--violet-2); font-size: .95rem; }
+    @media (max-width: 560px) {
+      form { grid-template-columns: minmax(0, 1fr); }
+      .row { grid-template-columns: minmax(0, 1fr); }
+      .row__actions { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Solo para la familia</p>
+    <h1>Generador de pases</h1>
+    <p class="lead">Escribe el nombre de cada familia y cuántos lugares le reservaste. Se crea su enlace personal:
+      al abrirlo verá <em>"Invitación especial para…"</em> y <em>"Hemos reservado N lugares en tu honor"</em>.</p>
+
+    <section class="card" aria-labelledby="new-title">
+      <h2 id="new-title">Nuevo pase</h2>
+      <form id="pass-form" novalidate>
+        <div>
+          <label for="pass-name">Familia o invitado</label>
+          <input id="pass-name" type="text" maxlength="60" autocomplete="off" placeholder="Ej. Familia López Hernández" required>
+        </div>
+        <div>
+          <label for="pass-seats">Lugares</label>
+          <input id="pass-seats" type="number" inputmode="numeric" min="1" max="20" step="1" value="2" required>
+        </div>
+        <p class="hint">Recuerda: la celebración es solo para adultos.</p>
+        <button class="btn btn--gold btn--full" type="submit">Crear enlace</button>
+      </form>
+      <p class="status" id="form-status" role="status" aria-live="polite"></p>
+
+      <div class="result" id="result" hidden>
+        <code class="link-box" id="result-link"></code>
+        <p class="message" id="result-message"></p>
+        <div class="actions">
+          <a class="btn btn--wa" id="result-wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+          <button class="btn" type="button" id="result-copy-msg">Copiar mensaje</button>
+          <button class="btn" type="button" id="result-copy">Copiar solo el enlace</button>
+          <a class="btn" id="result-open" href="#" target="_blank" rel="noopener">Ver invitación</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="list-title">
+      <h2 id="list-title">Pases creados en este dispositivo</h2>
+      <p class="summary"><span><strong id="sum-fam">0</strong> invitaciones</span><span><strong id="sum-seats">0</strong> lugares reservados</span></p>
+      <ul class="list" id="pass-list"></ul>
+      <p class="empty" id="list-empty">Aún no has creado pases.</p>
+    </section>
+
+    <a class="back" href="./">← Ver la invitación general</a>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var CFG = window.INVITACION || {};
+    var nombre = (CFG.quinceanera && CFG.quinceanera.nombre) || "la quinceañera";
+    // Dirección de la invitación publicada (se usa la de esta misma página si está en internet)
+    var BASE = /^https?:$/.test(location.protocol)
+      ? location.origin + location.pathname.replace(/pases\.html$/, "")
+      : "https://alexbrambrac-max.github.io/xv-jessica-nicole/";
+    var KEY = "xv-pases";
+    var $ = function (id) { return document.getElementById(id); };
+
+    function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+    function save(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} }
+
+    function linkFor(p) {
+      return BASE + "?para=" + encodeURIComponent(p.name) + "&pases=" + p.seats;
+    }
+    function messageFor(p) {
+      return "¡Hola, " + p.name + "! Con mucho cariño te comparto la invitación a los XV años de " + nombre + ".\n" +
+        "Hemos reservado " + p.seats + " " + (p.seats === 1 ? "lugar" : "lugares") + " en tu honor.\n\n" + linkFor(p);
+    }
+    function waFor(p) { return "https://wa.me/?text=" + encodeURIComponent(messageFor(p)); }
+
+    function copy(text, statusEl) {
+      var done = function (ok) {
+        statusEl.textContent = ok ? "¡Copiado!" : "No se pudo copiar; selecciónalo y cópialo a mano.";
+        clearTimeout(statusEl._t);
+        statusEl._t = setTimeout(function () { statusEl.textContent = ""; }, 3000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallback(text)); });
+      } else { done(fallback(text)); }
+    }
+    function fallback(text) {
+      var t = document.createElement("textarea");
+      t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      t.remove(); return ok;
+    }
+
+    function btn(label, cls, onClick) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "btn btn--sm " + (cls || ""); b.textContent = label;
+      b.addEventListener("click", onClick); return b;
+    }
+
+    var status = $("form-status");
+    function render() {
+      var list = load();
+      var ul = $("pass-list");
+      ul.textContent = "";
+      $("list-empty").hidden = list.length > 0;
+      $("sum-fam").textContent = list.length;
+      $("sum-seats").textContent = list.reduce(function (a, p) { return a + p.seats; }, 0);
+      list.forEach(function (p, i) {
+        var li = document.createElement("li"); li.className = "row";
+        var info = document.createElement("div");
+        var n = document.createElement("span"); n.className = "row__name"; n.textContent = p.name;
+        var s = document.createElement("span"); s.className = "row__seats";
+        s.textContent = p.seats + " " + (p.seats === 1 ? "lugar" : "lugares");
+        info.append(n, s);
+        var acts = document.createElement("div"); acts.className = "row__actions";
+        var wa = document.createElement("a");
+        wa.className = "btn btn--sm btn--wa"; wa.href = waFor(p); wa.target = "_blank"; wa.rel = "noopener"; wa.textContent = "WhatsApp";
+        acts.append(
+          wa,
+          btn("Copiar", "", function () { copy(messageFor(p), status); }),
+          btn("Quitar", "", function () {
+            if (!confirm("¿Quitar el pase de " + p.name + " de esta lista? (El enlace que ya enviaste sigue funcionando.)")) return;
+            var l = load(); l.splice(i, 1); save(l); render();
+          })
+        );
+        li.append(info, acts);
+        ul.appendChild(li);
+      });
+    }
+
+    $("pass-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = $("pass-name").value.trim().replace(/\s+/g, " ");
+      var seats = parseInt($("pass-seats").value, 10);
+      if (!name) { status.textContent = "Escribe el nombre de la familia o del invitado."; $("pass-name").focus(); return; }
+      if (!(seats >= 1 && seats <= 20)) { status.textContent = "Los lugares deben ser un número entre 1 y 20."; $("pass-seats").focus(); return; }
+      var p = { name: name, seats: seats };
+      var list = load().filter(function (x) { return x.name.toLowerCase() !== name.toLowerCase(); });
+      list.push(p); save(list); render();
+
+      $("result-link").textContent = linkFor(p);
+      $("result-message").textContent = messageFor(p);
+      $("result-wa").href = waFor(p);
+      $("result-open").href = linkFor(p);
+      $("result").hidden = false;
+      status.textContent = "Enlace listo para " + name + ".";
+      $("result-copy").onclick = function () { copy(linkFor(p), status); };
+      $("result-copy-msg").onclick = function () { copy(messageFor(p), status); };
+      $("pass-name").value = "";
+      $("pass-name").focus();
+    });
+
+    render();
+  })();
+  </script>
+</body>
+</html>

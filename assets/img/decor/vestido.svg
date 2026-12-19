@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 320" width="220" height="320">
+  <defs>
+    <linearGradient id="vg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3f8f74"/><stop offset=".45" stop-color="#22664f"/><stop offset="1" stop-color="#123d30"/>
+    </linearGradient>
+    <linearGradient id="vb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a8a6f"/><stop offset="1" stop-color="#1c5644"/>
+    </linearGradient>
+    <linearGradient id="vo" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a97c2f"/><stop offset=".5" stop-color="#f3d892"/><stop offset="1" stop-color="#b8893a"/>
+    </linearGradient>
+    <radialGradient id="vs" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3b1d63" stop-opacity=".25"/><stop offset="1" stop-color="#3b1d63" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="110" cy="300" rx="92" ry="9" fill="url(#vs)"/>
+  <!-- maniquí -->
+  <circle cx="110" cy="16" r="5" fill="url(#vo)"/>
+  <path d="M106 20h8l1.5 22h-11z" fill="#e9ddd0" stroke="#c9a25a" stroke-width=".8"/>
+  <path d="M80 66 Q82 48 110 44 Q138 48 140 66 Z" fill="#efe4d8" stroke="#c9a25a" stroke-width=".9"/>
+  <!-- falda -->
+  <path d="M88 104 C70 160 42 226 24 288 Q45 298 66 291 Q88 300 110 292 Q132 300 154 291 Q175 298 196 288 C178 226 150 160 132 104 Z"
+        fill="url(#vg)" stroke="url(#vo)" stroke-width="1.4"/>
+  <g fill="none" stroke="#0b2a20" stroke-opacity=".4" stroke-width="1.2" stroke-linecap="round">
+    <path d="M102 112 C94 170 78 232 66 290"/>
+    <path d="M118 112 C126 170 142 232 154 290"/>
+    <path d="M110 112 C110 180 110 240 110 292"/>
+    <path d="M95 110 C82 160 60 220 44 284"/>
+    <path d="M125 110 C138 160 160 220 176 284"/>
+  </g>
+  <g fill="none" stroke="#c9efdf" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round">
+    <path d="M99 120 C90 170 76 220 66 262"/>
+    <path d="M114 122 C116 170 120 220 124 260"/>
+  </g>
+  <!-- corpiño con escote corazón -->
+  <path d="M84 68 Q96 58 110 70 Q124 58 136 68 L132 104 Q110 112 88 104 Z" fill="url(#vb)" stroke="url(#vo)" stroke-width="1.3"/>
+  <path d="M92 76 Q110 96 128 76" fill="none" stroke="#0e3328" stroke-opacity=".5" stroke-width="1"/>
+  <!-- cinturón dorado con broche -->
+  <path d="M88 101 Q110 109 132 101 L131.5 107 Q110 115 88.5 107 Z" fill="url(#vo)"/>
+  <circle cx="110" cy="107" r="4.2" fill="#fff3cf" stroke="#b8893a" stroke-width="1"/>
+  <circle cx="110" cy="107" r="1.8" fill="#d2a24c"/>
+  <!-- destellos -->
+  <g fill="#fff6dc">
+    <path d="M70 230l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z"/>
+    <path d="M150 196l1.3 3.6 3.6 1.3-3.6 1.3-1.3 3.6-1.3-3.6-3.6-1.3 3.6-1.3z"/>
+    <path d="M118 256l1.1 3 3 1.1-3 1.1-1.1 3-1.1-3-3-1.1 3-1.1z"/>
+    <path d="M92 168l1 2.8 2.8 1-2.8 1-1 2.8-1-2.8-2.8-1 2.8-1z"/>
+  </g>
+</svg>
